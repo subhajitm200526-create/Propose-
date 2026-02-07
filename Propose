@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Propose Day</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background: linear-gradient(135deg,#ff4d6d,#ff99ac);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: Arial, sans-serif;
+  overflow:hidden;
+}
+
+.tap{
+  color:white;
+  font-size:2em;
+  animation: blink 1s infinite;
+}
+
+.box{
+  display:none;
+  text-align:center;
+  color:white;
+}
+
+h1{
+  font-size:3em;
+}
+
+.rose{
+  position:absolute;
+  top:-20px;
+  font-size:24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall{
+  to{ transform: translateY(110vh); }
+}
+@keyframes blink{
+  50%{opacity:0.4;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="tap" onclick="openLove()">💖 Tap to Open 💖</div>
+
+<div class="box" id="love">
+  <h1>❤️ Kissmiss ❤️</h1>
+  <h2>I Love You 🌹</h2>
+</div>
+
+<script>
+function openLove(){
+  document.querySelector('.tap').style.display="none";
+  document.getElementById('love').style.display="block";
+
+  for(let i=0;i<30;i++){
+    let r=document.createElement("div");
+    r.className="rose";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(r);
+  }
+}
+</script>
+
+</body>
+</html>
